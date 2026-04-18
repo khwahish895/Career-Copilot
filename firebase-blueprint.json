@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and career settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "targetRole": { "type": "string" },
+        "skills": { "type": "array", "items": { "type": "string" } },
+        "experience": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Resume": {
+      "title": "Resume",
+      "description": "Analysis data for an uploaded resume",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fileName": { "type": "string" },
+        "rawText": { "type": "string" },
+        "analysis": {
+          "type": "object",
+          "properties": {
+            "score": { "type": "number" },
+            "skills": { "type": "array", "items": { "type": "string" } },
+            "strengths": { "type": "array", "items": { "type": "string" } },
+            "weaknesses": { "type": "array", "items": { "type": "string" } },
+            "suggestions": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "JobApplication": {
+      "title": "Job Application",
+      "description": "Tracking a specific job application",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "company": { "type": "string" },
+        "role": { "type": "string" },
+        "status": { "type": "string", "enum": ["Applied", "Interview", "Offer", "Rejected"] },
+        "notes": { "type": "string" },
+        "appliedDate": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "A message in the AI Career Coach conversation",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Individual user profiles"
+    },
+    "users/{userId}/resumes/{resumeId}": {
+      "schema": "Resume",
+      "description": "Resume analysis history"
+    },
+    "users/{userId}/applications/{appId}": {
+      "schema": "JobApplication",
+      "description": "Job application tracker"
+    },
+    "users/{userId}/chat/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "AI Coach chat messages"
+    }
+  }
+}
